@@ -119,6 +119,10 @@ export default defineConfig({
             {
               text: 'Observers',
               link: '/docs/observers'
+            },
+            {
+              text: 'Elements',
+              link: '/docs/elements'
             }
           ]
         },

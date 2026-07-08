@@ -8,7 +8,7 @@ import { defineIntersectionObserver } from 'webuum/observers'
 
 ## `defineIntersectionObserver`
 
-`defineIntersectionObserver(host, options?)` observes the `host` element with an [`IntersectionObserver`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver) and forwards each change to an `intersect(entry)` method on the host. Branch on `entry.isIntersecting` to react to the element entering or leaving the viewport.
+`defineIntersectionObserver(host, options?)` observes the `host` element with an [`IntersectionObserver`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver) and forwards each change to an `intersectCallback(entry)` method on the host. Branch on `entry.isIntersecting` to react to the element entering or leaving the viewport.
 
 It accepts the standard [`IntersectionObserverInit`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/IntersectionObserver#options) options (`root`, `rootMargin`, `threshold`) and returns the created `IntersectionObserver`, so you can `disconnect()` it yourself when you're done.
 
@@ -23,7 +23,7 @@ customElements.define('x-reveal', class extends WebuumElement {
     defineIntersectionObserver(this, { threshold: 0.1 })
   }
 
-  intersect(entry) {
+  intersectCallback(entry) {
     if (entry.isIntersecting) {
       this.classList.add('is-visible')
     }
@@ -49,7 +49,7 @@ customElements.define('x-form', class Element extends Form {
     this.$observer = defineIntersectionObserver(this, { threshold: 0.1 })
   }
 
-  intersect(entry) {
+  intersectCallback(entry) {
     if (entry.isIntersecting) {
       this.$observer.disconnect()
       super.connectedCallback()
@@ -63,3 +63,5 @@ With `data-lazy` set, `connectedCallback()` skips its normal setup and instead s
 ::: tip
 When extending a [Customized Built-in Element](/docs/element#customized-built-in-elements) like the `<form>` above, make sure `$signal` is available (via `WebuumElement`, `defineElement()`, or `defineSignal()`) if you want the observer to disconnect automatically on element removal.
 :::
+
+Webuum also ships this pattern pre-packaged as the [`WebuumLazyElement`](/docs/elements#webuumlazyelement) mixin.

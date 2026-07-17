@@ -89,6 +89,15 @@ export default defineConfig({
           ]
         },
         {
+          text: 'Migrations',
+          items: [
+            {
+              text: 'From Stimulus',
+              link: '/docs/migrations/stimulus'
+            }
+          ]
+        },
+        {
           text: 'Essentials',
           items: [
             {

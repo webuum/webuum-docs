@@ -6,6 +6,10 @@ You can use Webuum with or without a bundler — it's designed to be as native a
 This is a pre-release version. Use in production with caution — the API's may still change before the stable release.
 :::
 
+::: tip Migrating from Stimulus?
+Follow the [Stimulus to Webuum migration guide](/docs/migrations/stimulus) to move controllers, targets, values and actions to Custom Elements and native browser APIs.
+:::
+
 ## Installation
 
 ### Via package manager

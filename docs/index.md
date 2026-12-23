@@ -26,7 +26,7 @@ features:
 
   - title: Small
     icon: 🪶
-    details: Only 1 kB gzipped. That's 12× smaller than Stimulus, with all the power you actually need.
+    details: The core is about 1 kB gzipped. The default entry loads the customized built-ins polyfill only when the browser needs it.
 
   - title: Fast
     icon: ⚡

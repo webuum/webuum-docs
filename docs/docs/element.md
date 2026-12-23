@@ -120,7 +120,7 @@ customElements.define('x-dialog', class extends HTMLDialogElement {
 
 This lets you keep native behaviors like the built-in modal behavior — while still customizing it.
 
-> Note: Safari does not support this feature and doesn’t plan to. You can use a lightweight polyfill though, learn more on [Polyfills](/docs/polyfills) page.
+The import from `webuum` above automatically loads the [customized built-ins fallback](/docs/polyfills#customized-built-in-elements) in browsers that need it, including Safari.
 
 ### Why this matters
 By enhancing native elements instead of replacing them:

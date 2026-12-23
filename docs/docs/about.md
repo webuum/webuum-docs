@@ -12,7 +12,7 @@ Most JS frameworks today are built with applications in mind. But many websites 
 Webuum was designed from a different angle:
 
 - **Native first** – Uses custom elements and web standards.
-- **Small footprint** – Only 1kB gzipped.
+- **Small footprint** – About 1 kB gzipped for [`webuum/core`](/docs/polyfills#skipping-automatic-detection).
 - **Enhances server-rendered HTML** — JavaScript adds interactivity without overhead.
 - **No build step required** – But plays well with bundlers.
 - **Minimal API surface** – You only need what the platform doesn’t already do well.

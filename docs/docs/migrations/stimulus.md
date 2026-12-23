@@ -114,7 +114,7 @@ customElements.define('x-form', FormElement, { extends: 'form' })
 </form>
 ```
 
-The `is` attribute and matching `{ extends: 'form' }` option are both required. Customized built-ins need an opt-in fallback in Safari; add it after the component migration is working as described in [Polyfills](#polyfills).
+The `is` attribute and matching `{ extends: 'form' }` option are both required. Importing `defineElement` from `webuum` in this module enables the [automatic fallback](#polyfills) for Safari.
 
 ## 3. Replace Controller and lifecycle APIs
 
@@ -614,19 +614,19 @@ Check the lockfile and production bundle to confirm that Stimulus is no longer i
 
 ## Polyfills
 
-Webuum uses native Invoker Commands, and customized built-ins need a fallback in Safari. Install only the fallbacks required by the project's browser support matrix:
+The default `webuum` import checks for customized built-in support and loads a fallback when needed. Keep that import in the module that declares the class. For a class that directly extends a native element without using Webuum helpers, add `import 'webuum/polyfill/builtins'` in the same module.
+
+For older browsers without Invoker Commands, install the optional dependency and import the command fallback.
 
 ```shell
-npm install invokers-polyfill @webreflection/custom-elements-builtin
+npm install invokers-polyfill
 ```
-
-You can load Webuum's conditional polyfill entry before defining elements:
 
 ```js
-import 'webuum/polyfill'
+import 'webuum/polyfill/commands'
 ```
 
-Or use the individual feature checks from the [Polyfills documentation](/docs/polyfills) when the application needs more control.
+See [Polyfills](/docs/polyfills) for the combined entry and the detection-free `webuum/core` import.
 
 ## Final checklist
 

@@ -38,6 +38,8 @@ Then import it in your JavaScript:
 import { WebuumElement } from 'webuum'
 ```
 
+The default import checks for customized built-in support and loads a fallback only when needed. For a build without automatic detection, import from `webuum/core`. See [Polyfills](/docs/polyfills) for standalone fallbacks and browser support.
+
 ### Via CDN
 
 ```js
@@ -109,7 +111,7 @@ customElements.define('x-hello-world', class extends WebuumElement {
 ```
 :::
 
-You’ve just created your first Webuum component — built on native APIs, ready for production, and weighing less than a kilobyte.
+The browser upgrades each `<x-hello-world>` on the page when the component is registered.
 
 ## Trying Webuum Online
 
